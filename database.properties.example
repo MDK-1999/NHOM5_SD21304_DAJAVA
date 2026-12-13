@@ -1,0 +1,14 @@
+# Place the private copy in the home directory of the account running Tomcat:
+# ~/.fpoly-coffee/database.properties (Windows: %USERPROFILE%\.fpoly-coffee\database.properties)
+# Use the SQL Server login on this machine, not the website login.
+# For an isolated setup, set FPOLY_DB_CONFIG to the absolute path of this file.
+# With FPOLY_DB_CONFIG, the file controls the target. FPOLY_DB_USER and
+# FPOLY_DB_PASSWORD may still supply credentials to the Tomcat process.
+db.server=localhost
+db.name=CaPheFPOLY
+# Use the actual TCP port OR the instance name. When both are set, the port wins.
+# db.port=1433
+# db.instance=SQLEXPRESS
+db.user=
+db.password=
+# Advanced: an existing db.url still works and overrides server/port/instance/name.

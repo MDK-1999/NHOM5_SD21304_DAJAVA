@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9f7f4">
+  <title>Cà phê FPOLY · Thực đơn</title>
+  <link rel="stylesheet" href="style.css?v=16">
+  <script type="module" src="shop.js?v=30"></script>
+</head>
+<body class="shop">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="coffee" viewBox="0 0 24 24"><path d="M10 2v3m4-3v3M4 8h14v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Zm14 1h2a2 2 0 0 1 0 4h-2M3 22h17"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M6 7h12l2 14H4L6 7Zm3 2V6a3 3 0 0 1 6 0v3"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m-4-3a8 8 0 0 1 13-3l2 3m-16 6 2 3a8 8 0 0 0 13-3"/></symbol>
+  </svg>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Cà phê FPOLY, trang chủ"><span class="brand-mark"><svg><use href="#coffee"/></svg></span><span>FPOLY<small>CÀ PHÊ</small></span></a>
+      <nav class="shop-nav" aria-label="Điều hướng"><a href="#menu">Thực đơn</a><a href="#contact">Liên hệ</a><a id="ops-link" href="operations.html" hidden>Vận hành</a></nav>
+      <div class="header-actions">
+        <button type="button" id="account" class="icon account-button" title="Tài khoản" aria-label="Tài khoản"><svg><use href="#user"/></svg><span>Tài khoản</span></button>
+        <button type="button" id="cart" class="cart-button" aria-label="Giỏ hàng"><svg><use href="#bag"/></svg><span>Giỏ hàng</span><b id="count">0</b></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img src="images/brand/fpoly-coffee-header.jpg" alt="" width="1672" height="941" fetchpriority="high">
+      <div class="wrap hero-inner">
+        <p class="hero-kicker">CÀ PHÊ PHIN VIỆT NAM</p>
+        <h1 id="hero-title">Cà phê FPOLY</h1>
+        <p class="hero-copy">Cà phê phin đậm vị, trà trái cây thanh mát và chút bánh ngọt.</p>
+        <a class="button hero-action" href="#menu">Xem thực đơn <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <div class="wrap order-layout">
+    <section id="menu" class="menu" aria-labelledby="menu-title">
+      <div class="section-head">
+        <div><h2 id="menu-title">Thực đơn</h2><p id="result-count" class="muted" aria-live="polite"></p></div>
+        <div class="menu-tools">
+          <label class="search"><svg><use href="#search-icon"/></svg><input id="search" type="search" placeholder="Tìm món..." aria-label="Tìm món"></label>
+          <select id="menu-sort" aria-label="Sắp xếp món">
+            <option value="">Mặc định</option>
+            <option value="price-asc">Giá thấp đến cao</option>
+            <option value="price-desc">Giá cao đến thấp</option>
+            <option value="name">Tên món A–Z</option>
+          </select>
+        </div>
+      </div>
+      <p class="mode compact-mode"><svg><use href="#clock"/></svg><span id="mobile-mode">Đặt trước · Nhận tại quầy</span></p>
+      <div class="filters" id="filters" role="group" aria-label="Danh mục"></div>
+      <p id="menu-status" role="status">Đang tải thực đơn…</p>
+      <div class="products" id="products"></div>
+    </section>
+    <aside class="basket" aria-labelledby="basket-title">
+      <div class="basket-head"><h2 id="basket-title">Đơn của bạn</h2><p class="mode" id="order-mode"><svg><use href="#clock"/></svg><span>Đặt trước · Nhận tại quầy</span></p></div>
+      <div id="basket-body" class="basket-body"></div>
+    </aside>
+    </div>
+    <section id="contact" class="visit" aria-labelledby="visit-title">
+      <div class="wrap">
+        <div class="visit-columns">
+          <div>
+            <p class="visit-label">ĐỊA CHỈ &amp; LIÊN HỆ</p>
+            <h2 id="visit-title">Ghé Cà phê FPOLY</h2>
+            <p class="visit-copy">Cà phê phin Việt Nam, trà trái cây và những món quen.</p>
+            <address class="visit-address">Phường Tân Sơn, TP. Hồ Chí Minh</address>
+          </div>
+          <div>
+            <h3>Liên hệ</h3>
+            <dl class="contact-details">
+              <div><dt>Hotline</dt><dd>028 0000 0000</dd></div>
+              <div><dt>Email</dt><dd>fpoly-caphe@example.com</dd></div>
+              <div><dt>Giờ mở cửa</dt><dd>07:00–22:00 mỗi ngày</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Dịch vụ tại quán</h3>
+            <ul class="visit-services">
+              <li>Gọi món tại bàn bằng mã QR</li>
+              <li>Đặt trước, nhận tại quầy</li>
+              <li>Thanh toán tiền mặt hoặc chuyển khoản</li>
+            </ul>
+            <a class="visit-link" href="#menu">Xem thực đơn <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="location">
+          <iframe class="location-map" title="Google Maps: khu vực Tân Sơn, TP. Hồ Chí Minh"
+            src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1zMTEwIFRy4bqnbiBUaMOhbmggVMO0bmcsIFRQIEjhu5MgQ2jDrSBNaW5o!6i14"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shop-footer">
+    <div class="wrap footer-main">
+      <div><a class="footer-brand" href="./">Cà phê FPOLY</a><p>Cà phê phin Việt Nam</p></div>
+      <nav class="footer-links" aria-label="Liên kết cuối trang"><a href="#menu">Thực đơn</a><a href="#contact">Liên hệ</a><a href="operations.html">Nhân viên &amp; quản lý</a></nav>
+    </div>
+    <div class="footer-bottom"><div class="wrap">© Cà phê FPOLY</div></div>
+  </footer>
+  <button type="button" class="mobile-basket button" id="mobile-cart" hidden><svg><use href="#bag"/></svg><span>Giỏ hàng</span><strong id="mobile-total"></strong></button>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title" tabindex="-1"></h2><button class="icon" id="dismiss" aria-label="Đóng" title="Đóng"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+</body>
+</html>

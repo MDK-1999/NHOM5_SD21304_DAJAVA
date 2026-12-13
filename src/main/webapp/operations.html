@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vận hành · Cà phê FPOLY</title>
+  <link rel="stylesheet" href="style.css?v=21">
+  <script type="module" src="operations.js?v=34"></script>
+</head>
+<body class="operations">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="metric-wallet" viewBox="0 0 24 24"><path d="M20 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v9a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6m18 6h-5a2 2 0 0 0 0 4h5"/></symbol>
+    <symbol id="metric-receipt" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2-4 2-4-2-3 2V4a1 1 0 0 1 1-1Zm3 5h6m-6 4h6"/></symbol>
+    <symbol id="metric-coffee" viewBox="0 0 24 24"><path d="M10 2v3m4-3v3M4 8h14v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Zm14 1h2a2 2 0 0 1 0 4h-2M3 22h17"/></symbol>
+  </svg>
+  <header class="header"><div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Cà phê FPOLY, về cửa hàng"><span class="brand-mark" aria-hidden="true">FP</span><span>Cà phê FPOLY<small>VẬN HÀNH</small></span></a>
+    <div class="ops-account">
+      <button id="change-password" class="button secondary" type="button" hidden>Đổi mật khẩu</button>
+      <button id="sign-out" class="button secondary" type="button" hidden>Đăng xuất</button>
+    </div>
+  </div></header>
+  <main class="workspace">
+    <div class="ops-layout">
+      <aside class="ops-sidebar" id="ops-sidebar" hidden>
+        <p id="role-label" class="ops-role"></p>
+        <nav id="sections" class="ops-nav" aria-label="Chức năng vận hành"></nav>
+      </aside>
+      <div class="ops-content">
+        <div class="section-head"><h1 id="workspace-title">Đăng nhập vận hành</h1></div>
+        <p id="notice" class="notice" role="status" hidden></p>
+        <section id="workspace" aria-label="Nội dung vận hành"></section>
+      </div>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="dialog-head"><h2 id="editor-title"></h2><button class="icon" id="editor-close" aria-label="Đóng" title="Đóng">×</button></div>
+    <div class="dialog-body" id="editor-body"></div>
+  </dialog>
+</body>
+</html>

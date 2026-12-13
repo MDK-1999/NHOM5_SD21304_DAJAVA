@@ -1,0 +1,13 @@
+/target/
+/.classpath
+/.project
+/.settings/
+/database.properties
+/.fpoly-demo-runs/
+.env
+.env.*
+*.bak
+*.bacpac
+*.pfx
+*.pem
+*.clixml

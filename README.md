@@ -1,0 +1,22 @@
+# Cà phê FPOLY
+
+Ứng dụng quản lý quán cà phê dùng Java 17, Jakarta Servlet, JSP, Apache Tomcat 10.1 và SQL Server. Mã nguồn gồm trang khách, màn vận hành, API Java và script SQL cho dữ liệu mẫu.
+
+## Chạy từ Eclipse
+
+1. Import bằng **File → Import → Maven → Existing Maven Projects**.
+2. Chạy `database.sql` trên SQL Server để tạo database mẫu `CaPheFPOLY`.
+3. Sao chép `database.properties.example` đến `~/.fpoly-coffee/database.properties` của tài khoản chạy Tomcat. Điền máy chủ, cổng và thông tin xác thực SQL tại máy.
+4. Dùng `New-Manager.ps1` để tạo tài khoản quản lý trên SQL Server cục bộ qua Windows Authentication. Script hỏi mật khẩu mới khi chạy.
+5. Chạy dự án trên Tomcat 10.1 hoặc đóng gói bằng `mvn verify` rồi triển khai `target/CaPheFPOLY.war`.
+
+## Triển khai lên Azure từ GitHub
+
+GitHub Actions kiểm thử và đóng gói WAR khi có thay đổi trên nhánh `main`. Lần triển khai đầu cần Azure App Service dùng Tomcat 10.1 với Java 17 và Azure SQL Database.
+
+- Khởi tạo database mới có tên bắt đầu bằng `CaPheFPOLYCloud` bằng `sql/database-azure.sql`. Dùng `sqlcmd -b` và kết nối thẳng vào database đích. Chạy `sql/verify.sql` để đối soát dữ liệu.
+- Đặt cấu hình JDBC `FPOLY_DB_URL`, `FPOLY_DB_USER` và `FPOLY_DB_PASSWORD` trong cấu hình App Service. Dùng tài khoản SQL dành riêng cho ứng dụng. Định dạng URL là `jdbc:sqlserver://TEN-MAY-CHU.database.windows.net:1433;databaseName=CaPheFPOLYCloud;encrypt=true;trustServerCertificate=false;loginTimeout=30`.
+- Liên kết GitHub environment `azure` với danh tính triển khai Azure qua OpenID Connect. Điền các biến `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` và `AZURE_WEBAPP_NAME` của environment đó.
+- Chạy workflow **Build and deploy FPOLY** với tùy chọn `deploy`. Workflow kiểm tra API thực đơn trước khi báo thành công.
+
+Database mẫu có 26 món. Tạo tài khoản quản lý riêng trước khi dùng phần vận hành. Cấu hình gửi thư đặt riêng trên máy chủ nếu muốn bật email.
