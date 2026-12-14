@@ -46,3 +46,17 @@ jobs:
           docker inspect -f 'status={{.State.Status}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}}' fpoly-sql-ram
           docker logs --tail 40 fpoly-sql-ram 2>&1
 
+
+  verify-order:
+    name: Verify an FPOLY order at 1 GB for SQL Server
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build the Railway container
+        run: docker build --tag fpoly-railway-ci .
+      - name: Check the menu, submit an order and read it back from SQL
+        shell: bash
+        run: sed 's/--memory 3g/--memory 1g --memory-swap 1g/' tools/railway-smoke.sh | bash
