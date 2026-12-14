@@ -1,0 +1,48 @@
+name: Compare SQL Server startup memory
+
+on:
+  push:
+    branches: [qa/sql-server-trial-memory]
+
+permissions:
+  contents: read
+
+jobs:
+  startup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        memory: [512m, 1g]
+    name: SQL Server with ${{ matrix.memory }}
+    steps:
+      - name: Probe the official image at a hard memory limit
+        shell: bash
+        env:
+          RAM: ${{ matrix.memory }}
+        run: |
+          set -euo pipefail
+          export MSSQL_SA_PASSWORD="F1!$(openssl rand -hex 18)"
+          echo "::add-mask::$MSSQL_SA_PASSWORD"
+          docker run -d --name fpoly-sql-ram --memory "$RAM" --memory-swap "$RAM" \
+            -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e MSSQL_SA_PASSWORD \
+            mcr.microsoft.com/mssql/server:2022-latest >/dev/null
+          trap 'docker rm -f fpoly-sql-ram >/dev/null 2>&1 || true' EXIT
+
+          for attempt in {1..16}; do
+            if [[ $(docker inspect -f '{{.State.Running}}' fpoly-sql-ram) != true ]]; then
+              break
+            fi
+            if docker exec -e SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" fpoly-sql-ram \
+              /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -l 2 -Q "SELECT 1" >/dev/null 2>&1; then
+              echo "RESULT RAM=$RAM SQL_QUERY_SUCCEEDED=true"
+              exit 0
+            fi
+            sleep 3
+          done
+
+          echo "RESULT RAM=$RAM SQL_QUERY_SUCCEEDED=false"
+          docker inspect -f 'status={{.State.Status}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}}' fpoly-sql-ram
+          docker logs --tail 40 fpoly-sql-ram 2>&1
+
