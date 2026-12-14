@@ -27,4 +27,8 @@ Railway dùng `Dockerfile` để dựng Java 17 và chạy Tomcat trên cổng `
 
 SQL Server Linux cần tối thiểu 2 GB RAM. Nếu chạy cùng Railway, tạo dịch vụ SQL Server riêng, gắn volume và kết nối qua mạng nội bộ. Có thể dùng SQL Server được quản lý bên ngoài với kết nối JDBC mã hóa.
 
-Để gửi thư khôi phục qua HTTPS trên Railway, xác minh địa chỉ gửi trong Brevo rồi đặt `FPOLY_MAIL_PROVIDER=brevo`, `FPOLY_BREVO_FROM` và `FPOLY_BREVO_API_KEY` trong biến môi trường của dịch vụ web. Cấu hình SMTP hiện có được dùng khi không chọn Brevo.
+Để gửi thư khôi phục qua Gmail và HTTPS, tạo dự án Google Apps Script từ `tools/google-apps-script/Code.gs`. Trong Project Settings, thêm Script Property `FPOLY_MAIL_SECRET` với giá trị ngẫu nhiên 64 ký tự hex thường. Triển khai Web app bằng tài khoản Gmail gửi thư. Đặt **Execute as** thành **Me** và **Who has access** thành **Anyone** để Railway gọi được URL `/exec`. Google dùng quyền gửi thư của chủ dự án. Script chỉ gửi hai mẫu thư khôi phục khi yêu cầu có chữ ký, còn hiệu lực và chưa được xử lý.
+
+Trong biến môi trường Railway, đặt `FPOLY_MAIL_PROVIDER=google-script`, `FPOLY_GOOGLE_SCRIPT_URL` thành URL `/exec` và `FPOLY_GOOGLE_SCRIPT_SECRET` thành cùng khóa bí mật.
+
+Nếu dùng Brevo, xác minh địa chỉ gửi rồi đặt `FPOLY_MAIL_PROVIDER=brevo`, `FPOLY_BREVO_FROM` và `FPOLY_BREVO_API_KEY`. Bản chạy cục bộ cũng hỗ trợ cấu hình SMTP.

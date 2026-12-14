@@ -32,6 +32,11 @@ public final class PasswordResetService {
     }
 
     public static void requireMailSettings() {
+        if (usesGoogleScript()) {
+            if (!GoogleScriptMail.validSettings(mailSetting("GOOGLE_SCRIPT_URL"), mailSetting("GOOGLE_SCRIPT_SECRET")))
+                throw fail(503, "Cấu hình gửi thư Google Apps Script chưa hợp lệ.");
+            return;
+        }
         if (usesBrevo()) {
             mailSetting("BREVO_API_KEY");
             mailSetting("BREVO_FROM");
@@ -64,7 +69,15 @@ public final class PasswordResetService {
         return "brevo".equalsIgnoreCase(FpolyConfig.environment("MAIL_PROVIDER"));
     }
 
+    private static boolean usesGoogleScript() {
+        return "google-script".equalsIgnoreCase(FpolyConfig.environment("MAIL_PROVIDER"));
+    }
+
     private static void send(String address, String subject, String body) throws MessagingException {
+        if (usesGoogleScript()) {
+            GoogleScriptMail.send(mailSetting("GOOGLE_SCRIPT_URL"), mailSetting("GOOGLE_SCRIPT_SECRET"), address, subject, body);
+            return;
+        }
         if (usesBrevo()) {
             BrevoMail.send(mailSetting("BREVO_API_KEY"), mailSetting("BREVO_FROM"), address, subject, body);
             return;
