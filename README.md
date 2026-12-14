@@ -23,6 +23,6 @@ Database mẫu có 26 món. Tạo tài khoản quản lý riêng trước khi d�
 
 ## Triển khai lên Railway
 
-Railway dùng `Dockerfile` để dựng Java 17 và chạy Tomcat trên cổng `8080`. Đặt `PORT=8080` cho dịch vụ web. Cấu hình ba biến `FPOLY_DB_URL`, `FPOLY_DB_USER` và `FPOLY_DB_PASSWORD` từ một SQL Server đã khởi tạo. Kiểm tra `/api/menu` trước khi tạo link công khai.
+Railway dùng `Dockerfile` để dựng Java 17 và chạy Tomcat trên cổng `8080`. Đặt `PORT=8080` cho dịch vụ web. Cấu hình ba biến `FPOLY_DB_URL`, `FPOLY_DB_USER` và `FPOLY_DB_PASSWORD` từ một SQL Server đã khởi tạo. Trong cấu hình Deploy của Railway, đặt Healthcheck Path là `/api/menu` và timeout 180 giây. Sau khi kiểm tra thành công, tạo link công khai với target port `8080`.
 
 SQL Server Linux cần tối thiểu 2 GB RAM. Nếu chạy cùng Railway, tạo dịch vụ SQL Server riêng, gắn volume và kết nối qua mạng nội bộ. Có thể dùng SQL Server được quản lý bên ngoài với kết nối JDBC mã hóa.

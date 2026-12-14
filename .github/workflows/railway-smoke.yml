@@ -6,7 +6,6 @@ on:
     paths:
       - Dockerfile
       - .dockerignore
-      - railway.toml
       - pom.xml
       - database.sql
       - sql/verify.sql
