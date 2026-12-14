@@ -1,0 +1,32 @@
+name: Test Railway container
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - railway.toml
+      - pom.xml
+      - database.sql
+      - sql/verify.sql
+      - src/**
+      - tools/railway-smoke.sh
+      - .github/workflows/railway-smoke.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build the Railway container
+        run: docker build --tag fpoly-railway-ci .
+      - name: Verify an online order against SQL Server
+        run: bash tools/railway-smoke.sh

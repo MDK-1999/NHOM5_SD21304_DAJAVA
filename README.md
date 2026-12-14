@@ -20,3 +20,9 @@ GitHub Actions kiểm thử và đóng gói WAR khi có thay đổi trên nhánh
 - Chạy workflow **Build and deploy FPOLY** với tùy chọn `deploy`. Workflow kiểm tra API thực đơn trước khi báo thành công.
 
 Database mẫu có 26 món. Tạo tài khoản quản lý riêng trước khi dùng phần vận hành. Cấu hình gửi thư đặt riêng trên máy chủ nếu muốn bật email.
+
+## Triển khai lên Railway
+
+Railway dùng `Dockerfile` để dựng Java 17 và chạy Tomcat trên cổng `8080`. Đặt `PORT=8080` cho dịch vụ web. Cấu hình ba biến `FPOLY_DB_URL`, `FPOLY_DB_USER` và `FPOLY_DB_PASSWORD` từ một SQL Server đã khởi tạo. Kiểm tra `/api/menu` trước khi tạo link công khai.
+
+SQL Server Linux cần tối thiểu 2 GB RAM. Nếu chạy cùng Railway, tạo dịch vụ SQL Server riêng, gắn volume và kết nối qua mạng nội bộ. Có thể dùng SQL Server được quản lý bên ngoài với kết nối JDBC mã hóa.

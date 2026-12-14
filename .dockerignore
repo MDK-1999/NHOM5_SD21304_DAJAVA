@@ -1,0 +1,11 @@
+.git
+.github
+target
+database.properties
+.env
+.env.*
+*.bak
+*.bacpac
+*.pem
+*.pfx
+*.clixml
