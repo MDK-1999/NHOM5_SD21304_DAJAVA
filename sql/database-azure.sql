@@ -1,7 +1,9 @@
--- Connect directly to a newly provisioned database named CaPheFPOLYCloud or CaPheFPOLYCloud_...
--- Use sqlcmd -b so a failed target check stops the remaining batches.
-IF DB_NAME() NOT LIKE N'CaPheFPOLYCloud%' OR OBJECT_ID(N'dbo.users',N'U') IS NOT NULL
-    THROW 50000,'Initialize only a fresh CaPheFPOLYCloud database.',1;
+-- Connect directly to the empty hosted SQL Server database.
+-- Run sqlcmd with -b -v FpolyDatabase="THE_EXACT_DATABASE_NAME".
+IF DB_NAME() <> N'$(FpolyDatabase)' OR DB_NAME() IN (N'master',N'model',N'msdb',N'tempdb') OR EXISTS (
+    SELECT 1 FROM sys.tables WHERE is_ms_shipped=0
+)
+    THROW 50000,'Initialize only the specified empty FPOLY database.',1;
 GO
 
 SET QUOTED_IDENTIFIER ON;

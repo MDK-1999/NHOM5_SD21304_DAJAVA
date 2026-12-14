@@ -32,6 +32,11 @@ public final class PasswordResetService {
     }
 
     public static void requireMailSettings() {
+        if (usesBrevo()) {
+            mailSetting("BREVO_API_KEY");
+            mailSetting("BREVO_FROM");
+            return;
+        }
         String host=mailSetting("SMTP_HOST");
         mailSetting("SMTP_FROM");
         if (!localTest(host)) {
@@ -55,7 +60,15 @@ public final class PasswordResetService {
         return "127.0.0.1".equals(host) && "true".equals(FpolyConfig.environment("SMTP_TEST"));
     }
 
+    private static boolean usesBrevo() {
+        return "brevo".equalsIgnoreCase(FpolyConfig.environment("MAIL_PROVIDER"));
+    }
+
     private static void send(String address, String subject, String body) throws MessagingException {
+        if (usesBrevo()) {
+            BrevoMail.send(mailSetting("BREVO_API_KEY"), mailSetting("BREVO_FROM"), address, subject, body);
+            return;
+        }
         String host = FpolyConfig.environment("SMTP_HOST");
         var settings = new Properties();
         settings.setProperty("mail.smtp.host", host);

@@ -14,7 +14,7 @@
 
 GitHub Actions kiểm thử và đóng gói WAR khi có thay đổi trên nhánh `main`. Lần triển khai đầu cần Azure App Service dùng Tomcat 10.1 với Java 17 và Azure SQL Database.
 
-- Khởi tạo database mới có tên bắt đầu bằng `CaPheFPOLYCloud` bằng `sql/database-azure.sql`. Dùng `sqlcmd -b` và kết nối thẳng vào database đích. Chạy `sql/verify.sql` để đối soát dữ liệu.
+- Khởi tạo database mẫu mới bằng `sql/database-azure.sql`. Kết nối thẳng vào database đích với `sqlcmd -b -v FpolyDatabase="TEN_DATABASE"`, rồi chạy `sql/verify.sql` để đối soát dữ liệu.
 - Đặt cấu hình JDBC `FPOLY_DB_URL`, `FPOLY_DB_USER` và `FPOLY_DB_PASSWORD` trong cấu hình App Service. Dùng tài khoản SQL dành riêng cho ứng dụng. Định dạng URL là `jdbc:sqlserver://TEN-MAY-CHU.database.windows.net:1433;databaseName=CaPheFPOLYCloud;encrypt=true;trustServerCertificate=false;loginTimeout=30`.
 - Liên kết GitHub environment `azure` với danh tính triển khai Azure qua OpenID Connect. Điền các biến `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` và `AZURE_WEBAPP_NAME` của environment đó.
 - Chạy workflow **Build and deploy FPOLY** với tùy chọn `deploy`. Workflow kiểm tra API thực đơn trước khi báo thành công.
@@ -26,3 +26,5 @@ Database mẫu có 26 món. Tạo tài khoản quản lý riêng trước khi d�
 Railway dùng `Dockerfile` để dựng Java 17 và chạy Tomcat trên cổng `8080`. Đặt `PORT=8080` cho dịch vụ web. Cấu hình ba biến `FPOLY_DB_URL`, `FPOLY_DB_USER` và `FPOLY_DB_PASSWORD` từ một SQL Server đã khởi tạo. Trong cấu hình Deploy của Railway, đặt Healthcheck Path là `/api/menu` và timeout 180 giây. Sau khi kiểm tra thành công, tạo link công khai với target port `8080`.
 
 SQL Server Linux cần tối thiểu 2 GB RAM. Nếu chạy cùng Railway, tạo dịch vụ SQL Server riêng, gắn volume và kết nối qua mạng nội bộ. Có thể dùng SQL Server được quản lý bên ngoài với kết nối JDBC mã hóa.
+
+Để gửi thư khôi phục qua HTTPS trên Railway, xác minh địa chỉ gửi trong Brevo rồi đặt `FPOLY_MAIL_PROVIDER=brevo`, `FPOLY_BREVO_FROM` và `FPOLY_BREVO_API_KEY` trong biến môi trường của dịch vụ web. Cấu hình SMTP hiện có được dùng khi không chọn Brevo.

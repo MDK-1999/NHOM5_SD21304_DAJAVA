@@ -62,7 +62,7 @@ public final class CustomerRecoveryServlet extends ApiServlet {
                 PasswordResetService.sendRecoveryCode(recipient, code);
             } catch (MessagingException ex) {
                 accounts.removeRecoveryCode(hash);
-                log("Customer recovery email was not accepted by SMTP.");
+                log("Customer recovery email was not accepted by the mail provider.");
             }
         } catch (SQLException ex) {
             log("Customer password recovery SQL state " + ex.getSQLState() + ", code " + ex.getErrorCode());
